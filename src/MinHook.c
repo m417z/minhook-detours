@@ -797,6 +797,26 @@ MH_STATUS WINAPI MH_ApplyQueuedEx(ULONG_PTR hookIdent)
     return status;
 }
 
+MH_STATUS WINAPI MH_HasEnabledHooks(BOOL *pHasEnabledHooks)
+{
+    return MH_HasEnabledHooksEx(MH_DEFAULT_IDENT, pHasEnabledHooks);
+}
+MH_STATUS WINAPI MH_HasEnabledHooksEx(ULONG_PTR hookIdent, BOOL *pHasEnabledHooks)
+{
+    if (!g_initialized)
+        return MH_ERROR_NOT_INITIALIZED;
+
+    if (!EnterEngine())
+        return MH_ERROR_REENTRANT_CALL;
+
+    *pHasEnabledHooks =
+        FindHookEntryEnabled(hookIdent, MH_ALL_HOOKS, 0, TRUE) != INVALID_HOOK_POS;
+
+    LeaveEngine();
+
+    return MH_OK;
+}
+
 const char *WINAPI MH_StatusToString(MH_STATUS status)
 {
 #define MH_ST2STR(x)    \

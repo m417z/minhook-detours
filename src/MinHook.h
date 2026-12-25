@@ -262,6 +262,16 @@ extern "C" {
     MH_STATUS WINAPI MH_ApplyQueued(VOID);
     MH_STATUS WINAPI MH_ApplyQueuedEx(ULONG_PTR hookIdent);
 
+    // Checks whether there are enabled hooks. Queued changes don't count until
+    // they're applied.
+    // Parameters:
+    //   hookIdent         [in]  A hook identifier, can be set to different values
+    //                           for different hooks to hook the same function
+    //                           more than once. Default value: MH_DEFAULT_IDENT.
+    //   pHasEnabledHooks  [out] Receives TRUE if at least one hook is enabled.
+    MH_STATUS WINAPI MH_HasEnabledHooks(BOOL *pHasEnabledHooks);
+    MH_STATUS WINAPI MH_HasEnabledHooksEx(ULONG_PTR hookIdent, BOOL *pHasEnabledHooks);
+
     // Translates the MH_STATUS to its name as a string.
     const char *WINAPI MH_StatusToString(MH_STATUS status);
 
